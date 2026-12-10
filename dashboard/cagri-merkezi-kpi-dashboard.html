@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Çağrı Merkezi KPI Dashboard</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+    background: #0f172a;
+    color: #0f172a;
+    width: 1240px;
+    padding: 32px;
+  }
+  .header {
+    background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+    color: #fff;
+    border-radius: 16px;
+    padding: 28px 36px;
+    margin-bottom: 24px;
+    box-shadow: 0 8px 24px rgba(0,0,0,.35);
+  }
+  .header h1 { font-size: 30px; font-weight: 700; letter-spacing: .3px; }
+  .header p { font-size: 15px; opacity: .9; margin-top: 6px; }
+  .legend { display: flex; gap: 20px; margin-top: 16px; font-size: 14px; }
+  .legend span { display: flex; align-items: center; gap: 7px; }
+  .dot { width: 13px; height: 13px; border-radius: 50%; display: inline-block; }
+  .dot.g { background: #22c55e; } .dot.y { background: #eab308; } .dot.r { background: #ef4444; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .card {
+    background: #fff; border-radius: 14px; padding: 20px 22px;
+    box-shadow: 0 4px 14px rgba(0,0,0,.18); border-top: 5px solid #cbd5e1;
+    display: flex; flex-direction: column; gap: 12px;
+  }
+  .card.g { border-top-color: #22c55e; } .card.y { border-top-color: #eab308; } .card.r { border-top-color: #ef4444; }
+  .card .top { display: flex; justify-content: space-between; align-items: flex-start; }
+  .card .name { font-size: 17px; font-weight: 700; color: #0f172a; }
+  .card .desc { font-size: 12px; color: #64748b; margin-top: 3px; line-height: 1.35; min-height: 32px; }
+  .badge { font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
+  .badge.g { background: #dcfce7; color: #15803d; } .badge.y { background: #fef9c3; color: #a16207; } .badge.r { background: #fee2e2; color: #b91c1c; }
+  .value { display: flex; align-items: baseline; gap: 8px; }
+  .value .num { font-size: 34px; font-weight: 800; letter-spacing: -.5px; }
+  .value .lbl { font-size: 12px; color: #64748b; }
+  .num.g { color: #15803d; } .num.y { color: #a16207; } .num.r { color: #b91c1c; }
+  .bands { display: flex; gap: 6px; }
+  .band { flex: 1; text-align: center; font-size: 11px; padding: 6px 4px; border-radius: 8px; font-weight: 600; }
+  .band.g { background: #dcfce7; color: #166534; } .band.y { background: #fef9c3; color: #854d0e; } .band.r { background: #fee2e2; color: #991b1b; }
+  .band .t { display: block; font-size: 9px; text-transform: uppercase; opacity: .75; letter-spacing: .5px; }
+  .footer { color: #94a3b8; font-size: 12px; margin-top: 22px; text-align: center; }
+</style>
+</head>
+<body>
+  <div class="header">
+    <h1>📞 Çağrı Merkezi KPI Dashboard</h1>
+    <p>Temel performans göstergeleri · Hedef vs. örnek güncel değerler · Renk bantlı durum kartı</p>
+    <div class="legend">
+      <span><i class="dot g"></i> Hedefte (Yeşil)</span>
+      <span><i class="dot y"></i> Uyarı (Sarı)</span>
+      <span><i class="dot r"></i> Kritik (Kırmızı)</span>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="card g">
+      <div class="top"><div><div class="name">Servis Seviyesi</div><div class="desc">Çağrıların 20 sn içinde yanıtlanma oranı (80/20)</div></div><span class="badge g">Hedefte</span></div>
+      <div class="value"><span class="num g">%83</span><span class="lbl">/ hedef ≥ %80</span></div>
+      <div class="bands"><div class="band g"><span class="t">Yeşil</span>≥ %80</div><div class="band y"><span class="t">Sarı</span>%70–<80</div><div class="band r"><span class="t">Kırmızı</span>< %70</div></div>
+    </div>
+
+    <div class="card y">
+      <div class="top"><div><div class="name">Ort. Yanıt Süresi</div><div class="desc">Çağrının yanıtlanmasına kadar geçen ort. süre (ASA)</div></div><span class="badge y">Uyarı</span></div>
+      <div class="value"><span class="num y">24 sn</span><span class="lbl">/ hedef ≤ 20 sn</span></div>
+      <div class="bands"><div class="band g"><span class="t">Yeşil</span>≤ 20 sn</div><div class="band y"><span class="t">Sarı</span>21–40 sn</div><div class="band r"><span class="t">Kırmızı</span>> 40 sn</div></div>
+    </div>
+
+    <div class="card g">
+      <div class="top"><div><div class="name">Terk Oranı</div><div class="desc">Yanıtlanmadan bırakılan çağrı oranı (Abandon)</div></div><span class="badge g">Hedefte</span></div>
+      <div class="value"><span class="num g">%4,2</span><span class="lbl">/ hedef ≤ %5</span></div>
+      <div class="bands"><div class="band g"><span class="t">Yeşil</span>≤ %5</div><div class="band y"><span class="t">Sarı</span>> %5–8</div><div class="band r"><span class="t">Kırmızı</span>> %8</div></div>
+    </div>
+
+    <div class="card y">
+      <div class="top"><div><div class="name">İlk Temasta Çözüm</div><div class="desc">7 gün içinde tekrar temas olmadan çözülen (FCR)</div></div><span class="badge y">Uyarı</span></div>
+      <div class="value"><span class="num y">%71</span><span class="lbl">/ hedef ≥ %75</span></div>
+      <div class="bands"><div class="band g"><span class="t">Yeşil</span>≥ %75</div><div class="band y"><span class="t">Sarı</span>%65–74</div><div class="band r"><span class="t">Kırmızı</span>< %65</div></div>
+    </div>
+
+    <div class="card g">
+      <div class="top"><div><div class="name">Ort. İşlem Süresi</div><div class="desc">Konuşma + bekletme + son işlem süresi (AHT)</div></div><span class="badge g">Hedefte</span></div>
+      <div class="value"><span class="num g">288 sn</span><span class="lbl">/ hedef ≤ 300 sn</span></div>
+      <div class="bands"><div class="band g"><span class="t">Yeşil</span>≤ 300 sn</div><div class="band y"><span class="t">Sarı</span>301–360</div><div class="band r"><span class="t">Kırmızı</span>> 360 sn</div></div>
+    </div>
+
+    <div class="card g">
+      <div class="top"><div><div class="name">Müşteri Memnuniyeti</div><div class="desc">Memnun / çok memnun yanıt oranı (CSAT)</div></div><span class="badge g">Hedefte</span></div>
+      <div class="value"><span class="num g">%88</span><span class="lbl">/ hedef ≥ %85</span></div>
+      <div class="bands"><div class="band g"><span class="t">Yeşil</span>≥ %85</div><div class="band y"><span class="t">Sarı</span>%75–84</div><div class="band r"><span class="t">Kırmızı</span>< %75</div></div>
+    </div>
+
+    <div class="card g">
+      <div class="top"><div><div class="name">Net Tavsiye Skoru</div><div class="desc">Tavsiye edenler − eleştirenler (NPS)</div></div><span class="badge g">Hedefte</span></div>
+      <div class="value"><span class="num g">+42</span><span class="lbl">/ hedef ≥ +40</span></div>
+      <div class="bands"><div class="band g"><span class="t">Yeşil</span>≥ +40</div><div class="band y"><span class="t">Sarı</span>+20…+39</div><div class="band r"><span class="t">Kırmızı</span>< +20</div></div>
+    </div>
+
+    <div class="card y">
+      <div class="top"><div><div class="name">Doluluk</div><div class="desc">Temsilcinin çağrıyla geçen zaman oranı (Occupancy)</div></div><span class="badge y">Uyarı</span></div>
+      <div class="value"><span class="num y">%87</span><span class="lbl">/ hedef %80–85</span></div>
+      <div class="bands"><div class="band g"><span class="t">Yeşil</span>%80–85</div><div class="band y"><span class="t">Sarı</span>%75–79 / 86–90</div><div class="band r"><span class="t">Kırmızı</span>< %75 / > %90</div></div>
+    </div>
+
+    <div class="card g">
+      <div class="top"><div><div class="name">Program Uyumu</div><div class="desc">Planlanan vardiyaya uyum oranı (Adherence)</div></div><span class="badge g">Hedefte</span></div>
+      <div class="value"><span class="num g">%92</span><span class="lbl">/ hedef ≥ %90</span></div>
+      <div class="bands"><div class="band g"><span class="t">Yeşil</span>≥ %90</div><div class="band y"><span class="t">Sarı</span>%85–89</div><div class="band r"><span class="t">Kırmızı</span>< %85</div></div>
+    </div>
+
+    <div class="card g">
+      <div class="top"><div><div class="name">Kalite Skoru</div><div class="desc">Çağrı değerlendirme puan ortalaması (QA)</div></div><span class="badge g">Hedefte</span></div>
+      <div class="value"><span class="num g">%94</span><span class="lbl">/ hedef ≥ %90</span></div>
+      <div class="bands"><div class="band g"><span class="t">Yeşil</span>≥ %90</div><div class="band y"><span class="t">Sarı</span>%80–89</div><div class="band r"><span class="t">Kırmızı</span>< %80</div></div>
+    </div>
+
+    <div class="card" style="border-top-color:#2563eb; justify-content:center; align-items:center; text-align:center;">
+      <div class="name" style="color:#1e3a8a;">Genel Durum</div>
+      <div class="value" style="justify-content:center;"><span class="num" style="color:#2563eb;">7/10 🟢</span></div>
+      <div class="desc" style="text-align:center; min-height:auto;">7 KPI hedefte, 3 KPI uyarı bandında, kritik yok. Odak: ASA, FCR, Occupancy.</div>
+    </div>
+  </div>
+
+  <div class="footer">
+    Eşikler: cagri-merkezi-kpi-hedef-karti.md v2.0 · Örnek değerler gösterim amaçlıdır · Gerçek ACD/WFM verisiyle güncellenmelidir
+  </div>
+</body>
+</html>
